@@ -2,6 +2,17 @@
 
 All notable changes to `@devwizard/laravel-localizer-react` will be documented in this file.
 
+## v2.0.0 - 2026-12-04
+
+### Changes
+
+- Preserve literal placeholder keys and replacement text, including dollar signs.
+- Add Inertia 3 support and update security-sensitive dependencies.
+
+### Upgrade requirement
+
+Node.js 20 or 22 and newer is required by the updated minimatch dependency.
+
 ## v1.2.1 - 2026-10-30
 
 Maintenance release. No changes to the published code.
