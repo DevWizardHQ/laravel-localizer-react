@@ -123,10 +123,9 @@ function replacePlaceholders(text: string, replacements?: Replacements): string 
   if (!replacements) return text;
 
   return Object.entries(replacements).reduce((result, [key, value]) => {
-    // Support both :key and {key} formats
-    result = result.replace(new RegExp(`:${key}\\b`, 'g'), String(value));
-    result = result.replace(new RegExp(`\\{${key}\\}`, 'g'), String(value));
-    return result;
+    const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const placeholder = new RegExp(`:${escapedKey}(?!\\w)|\\{${escapedKey}\\}`, 'g');
+    return result.replace(placeholder, () => String(value));
   }, text);
 }
 
