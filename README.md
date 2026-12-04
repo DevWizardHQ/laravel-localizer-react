@@ -19,8 +19,9 @@ React integration for [Laravel Localizer](https://github.com/devwizardhq/laravel
 
 ## Requirements
 
+- Node.js 20 or 22 and newer
 - React 18 or 19
-- Inertia.js v1 or v2
+- Inertia.js v1, v2, or v3 (v3 requires React 19)
 - Laravel Localizer backend package
 
 ## Installation

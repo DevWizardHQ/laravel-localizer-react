@@ -1,9 +1,13 @@
 import '@testing-library/jest-dom';
 
 // Mock Inertia
-jest.mock('@inertiajs/react', () => ({
-  usePage: jest.fn(),
-}));
+jest.mock(
+  '@inertiajs/react',
+  () => ({
+    usePage: jest.fn(),
+  }),
+  { virtual: true }
+);
 
 // Setup window.localizer for tests
 beforeAll(() => {

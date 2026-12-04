@@ -69,6 +69,17 @@ describe('useLocalizer', () => {
   });
 
   describe('Placeholder Replacement', () => {
+    it('should match literal keys and insert literal values in both formats', () => {
+      (window as any).localizer.translations.en['literal.placeholders'] = ':a.b {a.b} :aXb {aXb}';
+
+      const { result } = renderHook(() => useLocalizer());
+      const { __ } = result.current;
+
+      expect(__('literal.placeholders', { 'a.b': '$& / $$5' })).toBe(
+        '$& / $$5 $& / $$5 :aXb {aXb}'
+      );
+    });
+
     it('should replace placeholders with :placeholder format', () => {
       const { result } = renderHook(() => useLocalizer());
 
